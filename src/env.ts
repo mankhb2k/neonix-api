@@ -41,4 +41,7 @@ export const env = {
   vndPerCredit: Number(optional("VND_PER_CREDIT") ?? 100),
   // A creator is paid once the unpaid purchases of their templates reach this many; below it they keep accumulating.
   payoutMinPurchases: Number(optional("PAYOUT_MIN_PURCHASES") ?? 100),
+  // Feedback from the website goes to a private Telegram group. Both must be set; without them /v1/feedback answers 503.
+  telegramBotToken: optional("TELEGRAM_BOT_TOKEN"),
+  telegramChatId: optional("TELEGRAM_CHAT_ID"),
 };

@@ -63,6 +63,10 @@ The desktop app never shows a login form: it uses Better Auth's device authoriza
 
 The `device_code` table is migration `0010_device_code.sql`. The page is never to be framed (`X-Frame-Options: DENY`, CSP `frame-ancestors 'none'`). In production serve it over HTTPS; the Google console needs `{BETTER_AUTH_URL}/api/auth/callback/google` as a redirect URI, as for the browser flow above. Tests: `src/auth/device-flow.test.ts` (PGlite, the real plugin, over HTTP too) and `src/auth/device-page.test.ts`.
 
+## Feedback
+
+`POST /v1/feedback` (multipart, no sign-in) posts a bug report or an idea into the team's Telegram group; this server stores nothing. Fields: `type` (`bug` | `idea` | `other`), `title`, `description`, optional `os` (`windows` | `macos` | `other`), `appVersion`, `email`, and up to 5 images (PNG, JPG, WebP, 10 MB each), 1 video (MP4 or MOV, 49 MB) and 1 log (`.log`, `.txt`, `.jsonl`, 5 MB) in `files`, 60 MB together. It answers `{ code, files, failedFiles }`. Limits: 5 reports per address per hour, 20 Telegram messages a minute. Needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+
 ## Setup
 
 ```
