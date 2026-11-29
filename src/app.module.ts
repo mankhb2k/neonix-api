@@ -7,6 +7,7 @@ import { DevModule } from "./dev/dev.module";
 import { env } from "./env";
 import { DatabaseModule } from "./db/database.module";
 import { ExportsModule } from "./exports/exports.module";
+import { FeedbackModule } from "./feedback/feedback.module";
 import { IapModule } from "./iap/iap.module";
 import { ProfileModule } from "./profile/profile.module";
 import { PayoutsModule } from "./payouts/payouts.module";
@@ -15,7 +16,7 @@ import { StickersModule } from "./stickers/stickers.module";
 import { TemplatesModule } from "./templates/templates.module";
 
 @Module({
-  imports: [DatabaseModule, ProfileModule, CreditsModule, IapModule, BillingModule, TemplatesModule, StickersModule, SoundsModule, ExportsModule, PayoutsModule, ...(env.devAuthBypass ? [DevModule] : [])],
+  imports: [DatabaseModule, ProfileModule, CreditsModule, IapModule, BillingModule, TemplatesModule, StickersModule, SoundsModule, ExportsModule, PayoutsModule, FeedbackModule, ...(env.devAuthBypass ? [DevModule] : [])],
   controllers: [AppController, DeviceController],
 })
 export class AppModule {}
