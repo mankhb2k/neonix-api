@@ -12,7 +12,9 @@ export authorization. Video export itself runs on the user's device.
 5. Creators (`profiles.role = creator`): create template → upload a **poster** (required, still image) and optionally a short looping preview mp4 → upload the version zip to R2 → `submit`. `src/templates/review-policy.ts` decides the review; today it approves everything (tighten there, or return `manual` to queue versions for `/v1/admin/template-versions`).
 6. Admin sets, per template, the price (`creditCost`, default 6) and the creator's fixed earning per export in VND (`creatorEarningVnd`) via `PATCH /v1/admin/templates/:id`. Creators cannot change either.
 
-Roles (`creator`, `admin`) are set directly in the `profiles` table. Sign-in is Apple + Google only.
+Admin accounts (`GET/POST /v1/admin/users`, `PATCH/DELETE /v1/admin/users/:id`, admin role only; used by the website's `/admin` page): list with `?q=` (e-mail or name) and the usual cursor, create an account, change name, e-mail, role and plan, delete. An account made there has no credential: the person signs in with Google using the same e-mail. An admin cannot change their own role or delete themselves (`OWN_ROLE`, `OWN_ACCOUNT`); a taken e-mail is `409 EMAIL_TAKEN`.
+
+Roles (`creator`, `admin`) are set directly in the `profiles` table, or by an admin through the endpoints above. Sign-in is Apple + Google only.
 
 ## API conventions
 
