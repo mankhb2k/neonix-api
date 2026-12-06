@@ -85,6 +85,13 @@
       "when": 1795666945744,
       "tag": "0011_profile_plan",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796576328536,
+      "tag": "0012_subscription_plans",
+      "breakpoints": true
     }
   ]
 }
